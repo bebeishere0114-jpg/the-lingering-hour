@@ -1,0 +1,641 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>《멈춰진 온기, 그 시간》THE LINGERING HOUR｜線上扭蛋機</title>
+  <style>
+    :root {
+      --bg: #f6f4ef;
+      --ink: #1a2230;
+      --navy: #1f2e47;
+      --gold: #c9a24b;
+      --gold-light: #e7cf8e;
+      --cream: #fffdf8;
+      --rose: #e09ca5;
+      --mint: #89b7a8;
+      --border: #232a36;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
+    }
+
+    body {
+      min-height: 100vh;
+      background: radial-gradient(circle at top, #fffdf9 0%, #efeae0 100%);
+      color: var(--ink);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 28px 16px 32px;
+    }
+
+    header {
+      text-align: center;
+      margin-bottom: 20px;
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 4px 12px;
+      border-radius: 999px;
+      background: var(--navy);
+      color: var(--gold-light);
+      font-size: 11px;
+      letter-spacing: 0.14em;
+      font-weight: 600;
+      margin-bottom: 8px;
+    }
+
+    h1 {
+      font-size: 22px;
+      letter-spacing: 0.04em;
+      color: var(--navy);
+      margin-bottom: 4px;
+    }
+
+    .subtitle {
+      font-size: 12px;
+      letter-spacing: 0.18em;
+      color: #6b7280;
+      font-weight: 600;
+    }
+
+    .app-card {
+      width: 100%;
+      max-width: 400px;
+      background: var(--cream);
+      border: 2.5px solid var(--border);
+      border-radius: 28px;
+      padding: 22px 20px 24px;
+      box-shadow: 0 12px 0 rgba(31, 46, 71, 0.12);
+    }
+
+    /* 扭蛋機主體 */
+    .machine-wrap {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      margin-bottom: 18px;
+      position: relative;
+    }
+
+    .machine {
+      position: relative;
+      width: 240px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      transition: transform 0.1s;
+    }
+
+    .machine.shaking {
+      animation: shake 0.45s ease-in-out infinite;
+    }
+
+    @keyframes shake {
+      0%, 100% { transform: translate(0, 0) rotate(0deg); }
+      20% { transform: translate(-3px, 1px) rotate(-1.2deg); }
+      40% { transform: translate(3px, -1px) rotate(1.2deg); }
+      60% { transform: translate(-2px, 1px) rotate(-0.8deg); }
+      80% { transform: translate(2px, -1px) rotate(0.8deg); }
+    }
+
+    .cap {
+      width: 176px;
+      height: 24px;
+      background: var(--gold);
+      border: 2.5px solid var(--border);
+      border-bottom: none;
+      border-radius: 999px 999px 0 0;
+      position: relative;
+    }
+
+    .cap::after {
+      content: "GAON 2027 B-DAY EVENT";
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 9px;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      color: var(--navy);
+      white-space: nowrap;
+    }
+
+    .dome {
+      width: 220px;
+      height: 190px;
+      background: radial-gradient(circle at 30% 25%, rgba(255,255,255,0.95) 0%, rgba(235,242,252,0.55) 60%, rgba(205,218,236,0.45) 100%);
+      border: 2.5px solid var(--border);
+      border-radius: 50% 50% 38% 38%;
+      position: relative;
+      overflow: hidden;
+      box-shadow: inset -10px -10px 20px rgba(31, 46, 71, 0.08);
+    }
+
+    .dome::before {
+      content: "";
+      position: absolute;
+      top: 18px;
+      left: 22px;
+      width: 44px;
+      height: 18px;
+      border-radius: 999px;
+      background: rgba(255,255,255,0.75);
+      transform: rotate(-28deg);
+      z-index: 3;
+      pointer-events: none;
+    }
+
+    .ball {
+      position: absolute;
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      border: 2px solid var(--border);
+      overflow: hidden;
+      transition: transform 0.25s ease;
+    }
+
+    .ball::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 50%;
+      background: #ffffff;
+      border-top: 2px solid var(--border);
+    }
+
+    .ball::before {
+      content: "";
+      position: absolute;
+      top: 6px;
+      left: 8px;
+      width: 9px;
+      height: 5px;
+      border-radius: 999px;
+      background: rgba(255,255,255,0.65);
+      transform: rotate(-25deg);
+      z-index: 2;
+    }
+
+    .b1 { background: var(--gold); left: 26px; bottom: 10px; }
+    .b2 { background: var(--navy); left: 72px; bottom: 6px; }
+    .b3 { background: var(--rose); left: 118px; bottom: 8px; }
+    .b4 { background: var(--mint); left: 158px; bottom: 14px; }
+    .b5 { background: #9db2ce; left: 48px; bottom: 44px; transform: rotate(15deg); }
+    .b6 { background: var(--gold-light); left: 94px; bottom: 40px; transform: rotate(-18deg); }
+    .b7 { background: var(--rose); left: 138px; bottom: 44px; transform: rotate(10deg); }
+    .b8 { background: var(--navy); left: 74px; bottom: 72px; transform: rotate(22deg); }
+
+    .machine.shaking .ball {
+      animation: bounce 0.28s ease-in-out infinite alternate;
+    }
+    .machine.shaking .b2, .machine.shaking .b6 { animation-delay: 0.08s; }
+    .machine.shaking .b3, .machine.shaking .b7 { animation-delay: 0.16s; }
+
+    @keyframes bounce {
+      from { transform: translateY(0) rotate(0deg); }
+      to { transform: translateY(-20px) rotate(18deg); }
+    }
+
+    .base {
+      width: 210px;
+      height: 118px;
+      background: var(--navy);
+      border: 2.5px solid var(--border);
+      border-top: none;
+      border-radius: 10px 10px 26px 26px;
+      margin-top: -12px;
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 18px 22px 0;
+      box-shadow: inset 0 -10px 0 rgba(0, 0, 0, 0.18);
+    }
+
+    .knob-btn {
+      width: 58px;
+      height: 58px;
+      border-radius: 50%;
+      background: var(--gold);
+      border: 2.5px solid var(--border);
+      cursor: pointer;
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 4px 0 #8a6c27;
+      transition: transform 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    .knob-btn:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+    }
+
+    .knob-btn.spinning {
+      transform: rotate(360deg);
+    }
+
+    .knob-bar {
+      width: 40px;
+      height: 10px;
+      background: var(--cream);
+      border: 2px solid var(--border);
+      border-radius: 999px;
+    }
+
+    .chute {
+      width: 68px;
+      height: 56px;
+      background: #101722;
+      border: 2.5px solid var(--gold-light);
+      border-radius: 12px 12px 18px 18px;
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+    }
+
+    .drop-ball {
+      position: absolute;
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      background: var(--gold);
+      border: 2px solid var(--border);
+      top: -45px;
+      overflow: hidden;
+      opacity: 0;
+    }
+
+    .drop-ball::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 50%;
+      background: #fff;
+      border-top: 2px solid var(--border);
+    }
+
+    .drop-ball.dropping {
+      opacity: 1;
+      animation: dropIn 0.65s cubic-bezier(0.34, 1.4, 0.64, 1) forwards;
+    }
+
+    @keyframes dropIn {
+      0% { top: -45px; transform: rotate(0deg); }
+      75% { top: 14px; transform: rotate(220deg); }
+      100% { top: 12px; transform: rotate(200deg); }
+    }
+
+    /* 表單區 */
+    .form-group {
+      margin-bottom: 12px;
+    }
+
+    label {
+      display: block;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--navy);
+      margin-bottom: 5px;
+      letter-spacing: 0.04em;
+    }
+
+    input {
+      width: 100%;
+      padding: 11px 14px;
+      border: 2px solid var(--border);
+      border-radius: 12px;
+      font-size: 14px;
+      background: #ffffff;
+      color: var(--ink);
+      outline: none;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+
+    input:focus {
+      border-color: var(--gold);
+      box-shadow: 0 0 0 3px rgba(201, 162, 75, 0.2);
+    }
+
+    .draw-btn {
+      width: 100%;
+      padding: 13px;
+      margin-top: 6px;
+      border: 2.5px solid var(--border);
+      border-radius: 14px;
+      background: var(--gold);
+      color: var(--navy);
+      font-size: 15px;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      cursor: pointer;
+      box-shadow: 0 4px 0 var(--border);
+      transition: transform 0.1s, box-shadow 0.1s, background 0.2s;
+    }
+
+    .draw-btn:hover:not(:disabled) {
+      background: var(--gold-light);
+    }
+
+    .draw-btn:active:not(:disabled) {
+      transform: translateY(3px);
+      box-shadow: 0 1px 0 var(--border);
+    }
+
+    .draw-btn:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+    }
+
+    .status-msg {
+      margin-top: 12px;
+      min-height: 20px;
+      text-align: center;
+      font-size: 13px;
+      font-weight: 600;
+      color: #b42318;
+    }
+
+    .status-msg.info {
+      color: var(--navy);
+    }
+
+    .demo-hint {
+      margin-top: 14px;
+      padding-top: 12px;
+      border-top: 1.5px dashed #d6d0c4;
+      font-size: 11.5px;
+      color: #6b7280;
+      text-align: center;
+    }
+
+    footer {
+      margin-top: 24px;
+      text-align: center;
+      font-size: 11px;
+      color: #8c939e;
+      letter-spacing: 0.03em;
+    }
+
+    /* 極簡中獎彈窗（只顯示抽中獎項） */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(16, 23, 34, 0.68);
+      backdrop-filter: blur(4px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      z-index: 999;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+      animation: fadeIn 0.2s ease;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    .modal {
+      width: 100%;
+      max-width: 340px;
+      background: var(--cream);
+      border: 2.5px solid var(--border);
+      border-radius: 24px;
+      padding: 32px 24px 26px;
+      text-align: center;
+      box-shadow: 0 14px 30px rgba(0, 0, 0, 0.28);
+      animation: popIn 0.28s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    @keyframes popIn {
+      from { transform: scale(0.84); opacity: 0; }
+      to { transform: scale(1); opacity: 1; }
+    }
+
+    .prize-result {
+      font-size: 24px;
+      font-weight: 900;
+      color: var(--navy);
+      background: linear-gradient(180deg, transparent 60%, rgba(231, 207, 142, 0.65) 60%);
+      display: inline-block;
+      padding: 0 8px 2px;
+      margin-bottom: 24px;
+      line-height: 1.4;
+      word-break: break-word;
+    }
+
+    .close-btn {
+      width: 100%;
+      padding: 12px;
+      border: 2px solid var(--border);
+      border-radius: 12px;
+      background: var(--navy);
+      color: var(--gold-light);
+      font-size: 14px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      cursor: pointer;
+    }
+
+    .close-btn:hover {
+      background: #2b3d5c;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="badge">PROJECT : 0114 // LUCKY DRAW</div>
+    <h1>《 멈춰진 온기, 그 시간 》</h1>
+    <div class="subtitle">THE LINGERING HOUR</div>
+  </header>
+
+  <main class="app-card">
+    <div class="machine-wrap">
+      <div class="machine" id="machine">
+        <div class="cap"></div>
+        <div class="dome">
+          <div class="ball b1"></div>
+          <div class="ball b2"></div>
+          <div class="ball b3"></div>
+          <div class="ball b4"></div>
+          <div class="ball b5"></div>
+          <div class="ball b6"></div>
+          <div class="ball b7"></div>
+          <div class="ball b8"></div>
+        </div>
+        <div class="base">
+          <button type="button" class="knob-btn" id="knobBtn" aria-label="轉動旋鈕抽獎">
+            <div class="knob-bar"></div>
+          </button>
+          <div class="chute">
+            <div class="drop-ball" id="dropBall"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="form-group">
+      <label for="codeInput">抽獎序號（必填）</label>
+      <input type="text" id="codeInput" placeholder="請輸入一次性序號" autocomplete="off" />
+    </div>
+
+    <div class="form-group">
+      <label for="emailInput">E-mail（必填，須與領取序號時相同）</label>
+      <input type="email" id="emailInput" placeholder="example@gmail.com" autocomplete="email" required />
+    </div>
+
+    <button type="button" class="draw-btn" id="drawBtn">轉動扭蛋！</button>
+    <div class="status-msg" id="statusMsg"></div>
+
+    <div class="demo-hint" id="modeHint"></div>
+  </main>
+
+  <footer>© 2026–2027 bebeGaon. All rights reserved.</footer>
+
+  <!-- 極簡中獎彈窗：只顯示抽中獎項 -->
+  <div class="modal-backdrop" id="resultModal" role="dialog" aria-modal="true">
+    <div class="modal">
+      <div class="prize-result" id="prizeResult"></div>
+      <button type="button" class="close-btn" id="closeModalBtn">關閉</button>
+    </div>
+  </div>
+
+  <script>
+    // ==========================================================
+    // 【重要設定】把你的 Google Apps Script 網址（結尾為 /exec）貼在引號內
+    // ==========================================================
+    const API_URL = "https://script.google.com/macros/s/AKfycbzzMGECwCMxgvSISLwf-lYijzlv3gzsp0jiDAol8nOvk9qCviXl_wQHQ9pHd57slKbeog/exec";
+
+    const isLiveMode = API_URL && API_URL.startsWith("https://");
+
+    const machine = document.getElementById("machine");
+    const knobBtn = document.getElementById("knobBtn");
+    const drawBtn = document.getElementById("drawBtn");
+    const dropBall = document.getElementById("dropBall");
+    const codeInput = document.getElementById("codeInput");
+    const emailInput = document.getElementById("emailInput");
+    const statusMsg = document.getElementById("statusMsg");
+    const modeHint = document.getElementById("modeHint");
+    const resultModal = document.getElementById("resultModal");
+    const prizeResult = document.getElementById("prizeResult");
+    const closeModalBtn = document.getElementById("closeModalBtn");
+
+    modeHint.textContent = isLiveMode ? "已連線至正式抽獎系統" : "尚未設定 API_URL，請先貼上後端網址";
+
+    function setLoading(loading) {
+      drawBtn.disabled = loading;
+      knobBtn.disabled = loading;
+      drawBtn.textContent = loading ? "扭蛋轉動中..." : "轉動扭蛋！";
+    }
+
+    function showStatus(text, isInfo = false) {
+      statusMsg.textContent = text;
+      statusMsg.className = "status-msg" + (isInfo ? " info" : "");
+    }
+
+    function sleep(ms) {
+      return new Promise((resolve) => setTimeout(resolve, ms));
+    }
+
+    function openResultModal(prizeText) {
+      prizeResult.textContent = prizeText;
+      resultModal.classList.add("open");
+    }
+
+    function closeResultModal() {
+      resultModal.classList.remove("open");
+      dropBall.classList.remove("dropping");
+    }
+
+    async function handleDraw() {
+      const code = codeInput.value.trim().toUpperCase();
+      const email = emailInput.value.trim().toLowerCase();
+
+      if (!isLiveMode) {
+        showStatus("尚未設定 API_URL，請聯絡主辦方。");
+        return;
+      }
+      if (!code) {
+        showStatus("請先輸入抽獎序號！");
+        codeInput.focus();
+        return;
+      }
+      if (!email) {
+        showStatus("請輸入領取序號時使用的 E-mail！");
+        emailInput.focus();
+        return;
+      }
+
+      setLoading(true);
+      showStatus("正在核對資料並啟動扭蛋機...", true);
+      dropBall.classList.remove("dropping");
+      knobBtn.classList.add("spinning");
+      machine.classList.add("shaking");
+
+      let prizeName = "";
+
+      try {
+        const res = await fetch(API_URL, {
+          method: "POST",
+          headers: { "Content-Type": "text/plain;charset=utf-8" },
+          body: JSON.stringify({ action: "draw", code, email })
+        });
+
+        const data = await res.json();
+
+        if (!data.success) {
+          throw new Error(data.message || "抽獎失敗，請確認資料是否正確。");
+        }
+
+        prizeName = data.prize || data.prizeName || data.result || data.name || "恭喜中獎";
+
+        // 等待動畫跑完並掉出扭蛋
+        await sleep(900);
+        machine.classList.remove("shaking");
+        dropBall.classList.add("dropping");
+        await sleep(650);
+
+        showStatus("");
+        codeInput.value = "";
+        openResultModal(prizeName);
+      } catch (err) {
+        machine.classList.remove("shaking");
+        showStatus(err.message || "連線至伺服器時發生錯誤，請稍後再試或檢查 API_URL。");
+      } finally {
+        knobBtn.classList.remove("spinning");
+        setLoading(false);
+      }
+    }
+
+    drawBtn.addEventListener("click", handleDraw);
+    knobBtn.addEventListener("click", handleDraw);
+    closeModalBtn.addEventListener("click", closeResultModal);
+    resultModal.addEventListener("click", (e) => {
+      if (e.target === resultModal) closeResultModal();
+    });
+  </script>
+</body>
+</html>
