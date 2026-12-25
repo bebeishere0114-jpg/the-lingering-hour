@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>시리얼 코드 수령｜THE LINGERING HOUR</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Noto Sans KR", sans-serif;
+    }
+
+    body {
+      min-height: 100vh;
+      background: #f5f4f0;
+      color: #111111;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 36px 16px 32px;
+    }
+
+    header {
+      text-align: center;
+      margin-bottom: 22px;
+    }
+
+    .tag {
+      display: inline-block;
+      border: 1.5px solid #111;
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      margin-bottom: 10px;
+    }
+
+    h1 {
+      font-size: 20px;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      margin-bottom: 4px;
+    }
+
+    .sub {
+      font-size: 11.5px;
+      letter-spacing: 0.14em;
+      color: #666;
+    }
+
+    .card {
+      width: 100%;
+      max-width: 400px;
+      background: #ffffff;
+      border: 2px solid #111;
+      border-radius: 16px;
+      padding: 24px 20px;
+      box-shadow: 5px 5px 0 #111;
+    }
+
+    .notice {
+      font-size: 12.5px;
+      line-height: 1.6;
+      color: #444;
+      background: #f7f7f5;
+      border-left: 3px solid #111;
+      padding: 10px 12px;
+      margin-bottom: 18px;
+    }
+
+    .field {
+      margin-bottom: 14px;
+    }
+
+    label {
+      display: block;
+      font-size: 12px;
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+
+    input {
+      width: 100%;
+      padding: 11px 12px;
+      border: 1.5px solid #111;
+      border-radius: 10px;
+      font-size: 14px;
+      outline: none;
+      background: #fff;
+    }
+
+    input:focus {
+      background: #fafafa;
+      box-shadow: 0 0 0 2px rgba(17, 17, 17, 0.12);
+    }
+
+    .btn {
+      width: 100%;
+      padding: 12px;
+      background: #111;
+      color: #fff;
+      border: 1.5px solid #111;
+      border-radius: 10px;
+      font-size: 14px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      cursor: pointer;
+      margin-top: 4px;
+    }
+
+    .btn:disabled {
+      opacity: 0.55;
+      cursor: not-allowed;
+    }
+
+    .btn-outline {
+      background: #fff;
+      color: #111;
+      margin-top: 10px;
+      text-decoration: none;
+      display: block;
+      text-align: center;
+    }
+
+    .status {
+      margin-top: 12px;
+      font-size: 12.5px;
+      font-weight: 600;
+      text-align: center;
+      color: #b42318;
+      min-height: 18px;
+      line-height: 1.5;
+    }
+
+    .result {
+      display: none;
+      margin-top: 20px;
+      padding-top: 16px;
+      border-top: 1.5px dashed #ccc;
+    }
+
+    .result.show {
+      display: block;
+    }
+
+    .result-title {
+      font-size: 13px;
+      font-weight: 700;
+      margin-bottom: 10px;
+      word-break: break-all;
+    }
+
+    .code-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .code-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 10px 12px;
+      border: 1.5px solid #111;
+      border-radius: 10px;
+      background: #fafafa;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 15px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+    }
+
+    .copy-mini {
+      padding: 4px 10px;
+      font-size: 11px;
+      font-weight: 700;
+      border: 1px solid #111;
+      border-radius: 6px;
+      background: #fff;
+      color: #111;
+      cursor: pointer;
+    }
+
+    footer {
+      margin-top: 26px;
+      font-size: 11px;
+      color: #888;
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="tag">VERIFIED ACCESS ONLY</div>
+    <h1>《 멈춰진 온기, 그 시간 》</h1>
+    <div class="sub">THE LINGERING HOUR｜시리얼 코드 수령</div>
+  </header>
+
+  <main class="card">
+    <div class="notice">
+      본 페이지는 입금 확인이 완료된 본인만 이용 가능합니다.<br />
+      발급된 시리얼 코드는 입력하신 <strong>E-mail과 연동</strong>되며, 가챠 참여 시 동일한 E-mail이 필요합니다. (양도·유출 금지)
+    </div>
+
+    <div class="field">
+      <label for="emailInput">E-mail (필수)</label>
+      <input type="email" id="emailInput" placeholder="example@gmail.com" autocomplete="email" required />
+    </div>
+
+    <div class="field">
+      <label for="phoneInput">휴대폰 뒷자리 4자리 (필수)</label>
+      <input type="text" id="phoneInput" placeholder="숫자 4자리 입력" maxlength="4" inputmode="numeric" autocomplete="off" />
+    </div>
+
+    <div class="field">
+      <label for="orderIdInput">윗치폼 주문번호 (필수)</label>
+      <input type="text" id="orderIdInput" placeholder="윗치폼 주문번호 입력" autocomplete="off" />
+    </div>
+
+    <button type="button" class="btn" id="claimBtn">본인 확인 및 코드 수령</button>
+    <div class="status" id="statusMsg"></div>
+
+    <div class="result" id="resultBox">
+      <div class="result-title" id="resultTitle"></div>
+      <div class="code-list" id="codeList"></div>
+      <a href="#" class="btn btn-outline" id="goGachaLink" target="_blank" rel="noopener">온라인 가챠 페이지로 이동 ➔</a>
+    </div>
+  </main>
+
+  <footer>© 2026–2027 bebeGaon. All rights reserved.</footer>
+
+  <script>
+    // ==========================================================
+    // 1. 新試算表的 Google Apps Script /exec 網址
+    const API_URL = "https://script.google.com/macros/s/AKfycbxGCxn-zqAn8tuLUzmRS4C5IiTfdurGV7urfEmfItOF4xIhafVYqCbpuN1Zc9NpA6Ut/exec";
+    // 2. 韓文版線上扭蛋機網址（index_kr.html 的正式網址）
+    const GACHA_URL = "https://bebeishere0114-jpg.github.io/the-lingering-hour/index_kr.html";
+    // ==========================================================
+
+    const claimBtn = document.getElementById("claimBtn");
+    const statusMsg = document.getElementById("statusMsg");
+    const resultBox = document.getElementById("resultBox");
+    const resultTitle = document.getElementById("resultTitle");
+    const codeList = document.getElementById("codeList");
+    const goGachaLink = document.getElementById("goGachaLink");
+
+    if (GACHA_URL && GACHA_URL.startsWith("http")) {
+      goGachaLink.href = GACHA_URL;
+    }
+
+    function renderCodes(codes) {
+      codeList.innerHTML = "";
+      codes.forEach((code) => {
+        const row = document.createElement("div");
+        row.className = "code-item";
+
+        const span = document.createElement("span");
+        span.textContent = code;
+
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "copy-mini";
+        btn.textContent = "복사";
+        btn.addEventListener("click", async () => {
+          try {
+            await navigator.clipboard.writeText(code);
+            btn.textContent = "복사됨";
+            setTimeout(() => (btn.textContent = "복사"), 1500);
+          } catch {
+            btn.textContent = "직접 복사";
+          }
+        });
+
+        row.appendChild(span);
+        row.appendChild(btn);
+        codeList.appendChild(row);
+      });
+    }
+
+    claimBtn.addEventListener("click", async () => {
+      const email = document.getElementById("emailInput").value.trim().toLowerCase();
+      const phone = document.getElementById("phoneInput").value.trim();
+      const orderId = document.getElementById("orderIdInput").value.trim();
+
+      if (!API_URL.startsWith("https://")) {
+        statusMsg.style.color = "#b42318";
+        statusMsg.textContent = "API_URL이 설정되지 않았습니다. 관리자에게 문의해 주세요.";
+        return;
+      }
+      if (!email || !/^\d{4}$/.test(phone) || !orderId) {
+        statusMsg.style.color = "#b42318";
+        statusMsg.textContent = "E-mail, 휴대폰 뒷자리 4자리, 윗치폼 주문번호를 모두 정확히 입력해 주세요.";
+        return;
+      }
+
+      claimBtn.disabled = true;
+      claimBtn.textContent = "확인 중...";
+      statusMsg.textContent = "";
+      resultBox.classList.remove("show");
+
+      try {
+        const res = await fetch(API_URL, {
+          method: "POST",
+          headers: { "Content-Type": "text/plain;charset=utf-8" },
+          body: JSON.stringify({ action: "claim", email, phone, orderId })
+        });
+
+        const data = await res.json();
+        if (!data.success) {
+          throw new Error(data.message || "정보 확인에 실패했습니다.");
+        }
+
+        resultTitle.textContent = data.alreadyClaimed
+          ? `${data.email} 님의 기존 발급 코드입니다:`
+          : `${data.email} 님 확인 완료! 전용 시리얼 코드:`;
+        renderCodes(data.codes || []);
+        resultBox.classList.add("show");
+        statusMsg.style.color = "#067647";
+        statusMsg.textContent = data.alreadyClaimed
+          ? "기존 수령 내역을 불러왔습니다."
+          : "시리얼 코드를 꼭 저장하거나 캡처해 주세요!";
+      } catch (err) {
+        statusMsg.style.color = "#b42318";
+        statusMsg.textContent = err.message || "서버 연결 오류가 발생했습니다. 잠시 후 다시 시도해 주세요.";
+      } finally {
+        claimBtn.disabled = false;
+        claimBtn.textContent = "본인 확인 및 코드 수령";
+      }
+    });
+  </script>
+</body>
+</html>
