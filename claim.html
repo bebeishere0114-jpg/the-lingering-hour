@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>序號領取中心｜THE LINGERING HOUR</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Noto Sans TC", "PingFang TC", sans-serif;
+    }
+
+    body {
+      min-height: 100vh;
+      background: #f5f4f0;
+      color: #111111;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 36px 16px 32px;
+    }
+
+    header {
+      text-align: center;
+      margin-bottom: 22px;
+    }
+
+    .tag {
+      display: inline-block;
+      border: 1.5px solid #111;
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      margin-bottom: 10px;
+    }
+
+    h1 {
+      font-size: 20px;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      margin-bottom: 4px;
+    }
+
+    .sub {
+      font-size: 11.5px;
+      letter-spacing: 0.16em;
+      color: #666;
+    }
+
+    .card {
+      width: 100%;
+      max-width: 400px;
+      background: #ffffff;
+      border: 2px solid #111;
+      border-radius: 16px;
+      padding: 24px 20px;
+      box-shadow: 5px 5px 0 #111;
+    }
+
+    .notice {
+      font-size: 12.5px;
+      line-height: 1.55;
+      color: #444;
+      background: #f7f7f5;
+      border-left: 3px solid #111;
+      padding: 10px 12px;
+      margin-bottom: 18px;
+    }
+
+    .field {
+      margin-bottom: 14px;
+    }
+
+    label {
+      display: block;
+      font-size: 12px;
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+
+    input {
+      width: 100%;
+      padding: 11px 12px;
+      border: 1.5px solid #111;
+      border-radius: 10px;
+      font-size: 14px;
+      outline: none;
+      background: #fff;
+    }
+
+    input:focus {
+      background: #fafafa;
+      box-shadow: 0 0 0 2px rgba(17, 17, 17, 0.12);
+    }
+
+    .btn {
+      width: 100%;
+      padding: 12px;
+      background: #111;
+      color: #fff;
+      border: 1.5px solid #111;
+      border-radius: 10px;
+      font-size: 14px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      cursor: pointer;
+      margin-top: 4px;
+    }
+
+    .btn:disabled {
+      opacity: 0.55;
+      cursor: not-allowed;
+    }
+
+    .btn-outline {
+      background: #fff;
+      color: #111;
+      margin-top: 10px;
+      text-decoration: none;
+      display: block;
+      text-align: center;
+    }
+
+    .status {
+      margin-top: 12px;
+      font-size: 12.5px;
+      font-weight: 600;
+      text-align: center;
+      color: #b42318;
+      min-height: 18px;
+    }
+
+    .result {
+      display: none;
+      margin-top: 20px;
+      padding-top: 16px;
+      border-top: 1.5px dashed #ccc;
+    }
+
+    .result.show {
+      display: block;
+    }
+
+    .result-title {
+      font-size: 13px;
+      font-weight: 700;
+      margin-bottom: 10px;
+      word-break: break-all;
+    }
+
+    .code-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .code-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 10px 12px;
+      border: 1.5px solid #111;
+      border-radius: 10px;
+      background: #fafafa;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 15px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+    }
+
+    .copy-mini {
+      padding: 4px 10px;
+      font-size: 11px;
+      font-weight: 700;
+      border: 1px solid #111;
+      border-radius: 6px;
+      background: #fff;
+      color: #111;
+      cursor: pointer;
+    }
+
+    footer {
+      margin-top: 26px;
+      font-size: 11px;
+      color: #888;
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="tag">VERIFIED ACCESS ONLY</div>
+    <h1>《 멈춰진 온기, 그 시간 》</h1>
+    <div class="sub">THE LINGERING HOUR｜序號領取中心</div>
+  </header>
+
+  <main class="card">
+    <div class="notice">
+      本頁面限已完成付款對帳之本人領取。<br />
+      序號將與您的 <strong>E-mail 綁定</strong>，抽獎時須輸入同一組 E-mail 才能啟動扭蛋機，嚴禁轉贈或外流。
+    </div>
+
+    <div class="field">
+      <label for="emailInput">E-mail（必填）</label>
+      <input type="email" id="emailInput" placeholder="example@gmail.com" autocomplete="email" required />
+    </div>
+
+    <div class="field">
+      <label for="verifyInput">驗證碼（匯款後五碼 / 登記末三碼）</label>
+      <input type="text" id="verifyInput" placeholder="請輸入您的驗證碼" autocomplete="off" />
+    </div>
+
+    <button type="button" class="btn" id="claimBtn">驗證身分並領取序號</button>
+    <div class="status" id="statusMsg"></div>
+
+    <div class="result" id="resultBox">
+      <div class="result-title" id="resultTitle"></div>
+      <div class="code-list" id="codeList"></div>
+      <a href="#" class="btn btn-outline" id="goGachaLink" target="_blank" rel="noopener">前往線上扭蛋機抽獎 ➔</a>
+    </div>
+  </main>
+
+  <footer>© 2026–2027 bebeGaon. All rights reserved.</footer>
+
+  <script>
+    // ==========================================================
+    // 1. 貼上你的 Google Apps Script /exec 網址
+    const API_URL = "https://script.google.com/macros/s/AKfycbzzMGECwCMxgvSISLwf-lYijzlv3gzsp0jiDAol8nOvk9qCviXl_wQHQ9pHd57slKbeog/exec";
+    // 2. 貼上你的「線上扭蛋機」公開網址
+    const GACHA_URL = "https://bebeishere0114-jpg.github.io/the-lingering-hour/";
+    // ==========================================================
+
+    const claimBtn = document.getElementById("claimBtn");
+    const emailInput = document.getElementById("emailInput");
+    const verifyInput = document.getElementById("verifyInput");
+    const statusMsg = document.getElementById("statusMsg");
+    const resultBox = document.getElementById("resultBox");
+    const resultTitle = document.getElementById("resultTitle");
+    const codeList = document.getElementById("codeList");
+    const goGachaLink = document.getElementById("goGachaLink");
+
+    if (GACHA_URL && GACHA_URL.startsWith("http")) {
+      goGachaLink.href = GACHA_URL;
+    }
+
+    function renderCodes(codes) {
+      codeList.innerHTML = "";
+      codes.forEach((code) => {
+        const row = document.createElement("div");
+        row.className = "code-item";
+
+        const span = document.createElement("span");
+        span.textContent = code;
+
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "copy-mini";
+        btn.textContent = "複製";
+        btn.addEventListener("click", async () => {
+          try {
+            await navigator.clipboard.writeText(code);
+            btn.textContent = "已複製";
+            setTimeout(() => (btn.textContent = "複製"), 1500);
+          } catch {
+            btn.textContent = "請長按複製";
+          }
+        });
+
+        row.appendChild(span);
+        row.appendChild(btn);
+        codeList.appendChild(row);
+      });
+    }
+
+    claimBtn.addEventListener("click", async () => {
+      const email = emailInput.value.trim().toLowerCase();
+      const verify = verifyInput.value.trim();
+
+      if (!API_URL.startsWith("https://")) {
+        statusMsg.textContent = "系統尚未設定 API_URL，請聯絡主辦方。";
+        return;
+      }
+      if (!email || !verify) {
+        statusMsg.textContent = "請完整輸入 E-mail 與驗證碼！";
+        return;
+      }
+
+      claimBtn.disabled = true;
+      claimBtn.textContent = "核對身分中...";
+      statusMsg.textContent = "";
+      resultBox.classList.remove("show");
+
+      try {
+        const res = await fetch(API_URL, {
+          method: "POST",
+          headers: { "Content-Type": "text/plain;charset=utf-8" },
+          body: JSON.stringify({ action: "claim", email, verify })
+        });
+
+        const data = await res.json();
+        if (!data.success) {
+          throw new Error(data.message || "核對失敗，請確認輸入資料。");
+        }
+
+        resultTitle.textContent = data.alreadyClaimed
+          ? `${data.email} 您已領取過，以下為原序號：`
+          : `${data.email} 驗證成功！您的專屬序號：`;
+        renderCodes(data.codes || []);
+        resultBox.classList.add("show");
+        statusMsg.style.color = "#067647";
+        statusMsg.textContent = data.alreadyClaimed ? "已調出您的領取紀錄。" : "請妥善保存或直接點擊複製！";
+      } catch (err) {
+        statusMsg.style.color = "#b42318";
+        statusMsg.textContent = err.message || "連線錯誤，請稍後再試。";
+      } finally {
+        claimBtn.disabled = false;
+        claimBtn.textContent = "驗證身分並領取序號";
+      }
+    });
+  </script>
+</body>
+</html>
