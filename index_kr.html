@@ -393,17 +393,18 @@
       letter-spacing: 0.03em;
     }
 
-    /* 中獎彈窗：顯示獎品 ＋ E-mail ＋ 序號 ＋ 抽出時間 */
+    /* 中獎彈窗：顯示獎品 ＋ 中獎資訊 ＋ 收件資料表單 */
     .modal-backdrop {
       position: fixed;
       inset: 0;
-      background: rgba(16, 23, 34, 0.68);
+      background: rgba(16, 23, 34, 0.72);
       backdrop-filter: blur(4px);
       display: none;
       align-items: center;
       justify-content: center;
-      padding: 20px;
+      padding: 16px;
       z-index: 999;
+      overflow-y: auto;
     }
 
     .modal-backdrop.open {
@@ -418,11 +419,13 @@
 
     .modal {
       width: 100%;
-      max-width: 340px;
+      max-width: 360px;
+      max-height: 92vh;
+      overflow-y: auto;
       background: var(--cream);
       border: 2.5px solid var(--border);
       border-radius: 24px;
-      padding: 28px 22px 24px;
+      padding: 24px 20px 20px;
       text-align: center;
       box-shadow: 0 14px 30px rgba(0, 0, 0, 0.28);
       animation: popIn 0.28s cubic-bezier(0.34, 1.56, 0.64, 1);
@@ -434,14 +437,14 @@
     }
 
     .prize-result {
-      font-size: 24px;
+      font-size: 22px;
       font-weight: 900;
       color: var(--navy);
       background: linear-gradient(180deg, transparent 60%, rgba(231, 207, 142, 0.65) 60%);
       display: inline-block;
       padding: 0 8px 2px;
-      margin-bottom: 18px;
-      line-height: 1.4;
+      margin-bottom: 14px;
+      line-height: 1.35;
       word-break: break-word;
     }
 
@@ -449,11 +452,11 @@
       background: #f5f2ea;
       border: 1.5px solid #d6d0c4;
       border-radius: 12px;
-      padding: 12px 14px;
-      margin-bottom: 20px;
+      padding: 10px 12px;
+      margin-bottom: 14px;
       text-align: left;
       font-size: 12px;
-      line-height: 1.75;
+      line-height: 1.7;
       color: var(--ink);
       word-break: break-all;
     }
@@ -462,14 +465,63 @@
       color: var(--navy);
     }
 
+    .shipping-box {
+      border-top: 1.5px dashed #d6d0c4;
+      padding-top: 14px;
+      margin-bottom: 12px;
+      text-align: left;
+    }
+
+    .shipping-title {
+      font-size: 13px;
+      font-weight: 800;
+      color: var(--navy);
+      margin-bottom: 10px;
+      text-align: center;
+    }
+
+    .shipping-box input {
+      padding: 9px 12px;
+      font-size: 13px;
+      border-radius: 10px;
+    }
+
+    .ship-submit-btn {
+      width: 100%;
+      padding: 11px;
+      border: 2px solid var(--border);
+      border-radius: 12px;
+      background: var(--gold);
+      color: var(--navy);
+      font-size: 14px;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      cursor: pointer;
+      margin-top: 4px;
+    }
+
+    .ship-submit-btn:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+    }
+
+    .ship-status {
+      margin-top: 8px;
+      min-height: 16px;
+      text-align: center;
+      font-size: 12px;
+      font-weight: 700;
+      color: #b42318;
+    }
+
     .close-btn {
       width: 100%;
-      padding: 12px;
+      padding: 11px;
       border: 2px solid var(--border);
       border-radius: 12px;
       background: var(--navy);
       color: var(--gold-light);
-      font-size: 14px;
+      font-size: 13px;
       font-weight: 700;
       letter-spacing: 0.06em;
       cursor: pointer;
@@ -531,7 +583,7 @@
 
   <footer>© 2026–2027 bebeGaon. All rights reserved.</footer>
 
-  <!-- 中獎彈窗 -->
+  <!-- 中獎彈窗：獎品 ＋ 抽獎資訊 ＋ 收件資料填寫 -->
   <div class="modal-backdrop" id="resultModal" role="dialog" aria-modal="true">
     <div class="modal">
       <div class="prize-result" id="prizeResult"></div>
@@ -540,6 +592,25 @@
         <div><strong>시리얼 코드：</strong><span id="metaCode"></span></div>
         <div><strong>추첨 시간：</strong><span id="metaTime"></span></div>
       </div>
+
+      <div class="shipping-box">
+        <div class="shipping-title">경품 수령 배송 정보를 입력해 주세요</div>
+        <div class="form-group" style="margin-bottom: 9px;">
+          <label for="shipName">수령인 성함 (필수)</label>
+          <input type="text" id="shipName" placeholder="이름을 입력해 주세요" />
+        </div>
+        <div class="form-group" style="margin-bottom: 9px;">
+          <label for="shipPhone">연락처 (휴대폰 번호, 필수)</label>
+          <input type="tel" id="shipPhone" placeholder="예: 010-1234-5678" />
+        </div>
+        <div class="form-group" style="margin-bottom: 9px;">
+          <label for="shipAddress">배송 주소 (우편번호 포함, 필수)</label>
+          <input type="text" id="shipAddress" placeholder="우편번호 및 상세 주소를 입력해 주세요" />
+        </div>
+        <button type="button" class="ship-submit-btn" id="shipSubmitBtn">배송 정보 제출</button>
+        <div class="ship-status" id="shipStatus"></div>
+      </div>
+
       <button type="button" class="close-btn" id="closeModalBtn">닫기</button>
     </div>
   </div>
@@ -565,7 +636,14 @@
     const metaEmail = document.getElementById("metaEmail");
     const metaCode = document.getElementById("metaCode");
     const metaTime = document.getElementById("metaTime");
+    const shipNameInput = document.getElementById("shipName");
+    const shipPhoneInput = document.getElementById("shipPhone");
+    const shipAddressInput = document.getElementById("shipAddress");
+    const shipSubmitBtn = document.getElementById("shipSubmitBtn");
+    const shipStatus = document.getElementById("shipStatus");
     const closeModalBtn = document.getElementById("closeModalBtn");
+
+    let currentWin = { code: "", email: "" };
 
     modeHint.textContent = isLiveMode ? "공식 가챠 시스템에 연결됨" : "API_URL이 설정되지 않았습니다";
 
@@ -591,10 +669,19 @@
     }
 
     function openResultModal(prizeText, emailText, codeText, timeText) {
+      currentWin = { code: codeText, email: emailText };
       prizeResult.textContent = prizeText;
       metaEmail.textContent = emailText;
       metaCode.textContent = codeText;
       metaTime.textContent = timeText;
+
+      shipNameInput.value = "";
+      shipPhoneInput.value = "";
+      shipAddressInput.value = "";
+      shipStatus.textContent = "";
+      shipSubmitBtn.disabled = false;
+      shipSubmitBtn.textContent = "배송 정보 제출";
+
       resultModal.classList.add("open");
     }
 
@@ -663,12 +750,55 @@
       }
     }
 
+    async function handleShippingSubmit() {
+      const name = shipNameInput.value.trim();
+      const phone = shipPhoneInput.value.trim();
+      const address = shipAddressInput.value.trim();
+
+      if (!name || !phone || !address) {
+        shipStatus.style.color = "#b42318";
+        shipStatus.textContent = "수령인 성함, 연락처, 배송 주소를 모두 입력해 주세요!";
+        return;
+      }
+
+      shipSubmitBtn.disabled = true;
+      shipSubmitBtn.textContent = "제출 중...";
+      shipStatus.textContent = "";
+
+      try {
+        const res = await fetch(API_URL, {
+          method: "POST",
+          headers: { "Content-Type": "text/plain;charset=utf-8" },
+          body: JSON.stringify({
+            action: "shipping",
+            code: currentWin.code,
+            email: currentWin.email,
+            name,
+            phone,
+            address
+          })
+        });
+
+        const data = await res.json();
+        if (!data.success) {
+          throw new Error(data.message || "제출에 실패했습니다. 잠시 후 다시 시도해 주세요.");
+        }
+
+        shipStatus.style.color = "#067647";
+        shipStatus.textContent = "배송 정보가 정상적으로 제출되었습니다! 화면을 캡처해 주세요.";
+        shipSubmitBtn.textContent = "제출 완료";
+      } catch (err) {
+        shipStatus.style.color = "#b42318";
+        shipStatus.textContent = err.message || "서버 연결 오류가 발생했습니다. 잠시 후 다시 시도해 주세요.";
+        shipSubmitBtn.disabled = false;
+        shipSubmitBtn.textContent = "배송 정보 제출";
+      }
+    }
+
     drawBtn.addEventListener("click", handleDraw);
     knobBtn.addEventListener("click", handleDraw);
+    shipSubmitBtn.addEventListener("click", handleShippingSubmit);
     closeModalBtn.addEventListener("click", closeResultModal);
-    resultModal.addEventListener("click", (e) => {
-      if (e.target === resultModal) closeResultModal();
-    });
   </script>
 </body>
 </html>
