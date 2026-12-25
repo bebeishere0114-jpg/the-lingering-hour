@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>序號領取中心｜THE LINGERING HOUR</title>
+  <title>登記與領碼中心｜THE LINGERING HOUR</title>
   <style>
     * {
       box-sizing: border-box;
@@ -19,12 +19,12 @@
       display: flex;
       flex-direction: column;
       align-items: center;
-      padding: 36px 16px 32px;
+      padding: 32px 16px 32px;
     }
 
     header {
       text-align: center;
-      margin-bottom: 22px;
+      margin-bottom: 20px;
     }
 
     .tag {
@@ -57,8 +57,45 @@
       background: #ffffff;
       border: 2px solid #111;
       border-radius: 16px;
-      padding: 24px 20px;
+      padding: 20px;
       box-shadow: 5px 5px 0 #111;
+    }
+
+    /* 雙分頁切換列 */
+    .tabs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-bottom: 18px;
+      background: #f0efe9;
+      padding: 5px;
+      border-radius: 10px;
+      border: 1.5px solid #111;
+    }
+
+    .tab-btn {
+      padding: 9px 6px;
+      border: none;
+      border-radius: 7px;
+      background: transparent;
+      color: #555;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+
+    .tab-btn.active {
+      background: #111;
+      color: #fff;
+    }
+
+    .tab-panel {
+      display: none;
+    }
+
+    .tab-panel.active {
+      display: block;
     }
 
     .notice {
@@ -68,7 +105,7 @@
       background: #f7f7f5;
       border-left: 3px solid #111;
       padding: 10px 12px;
-      margin-bottom: 18px;
+      margin-bottom: 16px;
     }
 
     .field {
@@ -79,10 +116,18 @@
       display: block;
       font-size: 12px;
       font-weight: 700;
-      margin-bottom: 6px;
+      margin-bottom: 5px;
     }
 
-    input {
+    .helper {
+      display: block;
+      font-size: 11px;
+      color: #666;
+      margin-top: 4px;
+      line-height: 1.4;
+    }
+
+    input, select {
       width: 100%;
       padding: 11px 12px;
       border: 1.5px solid #111;
@@ -90,9 +135,10 @@
       font-size: 14px;
       outline: none;
       background: #fff;
+      color: #111;
     }
 
-    input:focus {
+    input:focus, select:focus {
       background: #fafafa;
       box-shadow: 0 0 0 2px rgba(17, 17, 17, 0.12);
     }
@@ -132,11 +178,12 @@
       text-align: center;
       color: #b42318;
       min-height: 18px;
+      line-height: 1.5;
     }
 
     .result {
       display: none;
-      margin-top: 20px;
+      margin-top: 18px;
       padding-top: 16px;
       border-top: 1.5px dashed #ccc;
     }
@@ -185,10 +232,79 @@
     }
 
     footer {
-      margin-top: 26px;
+      margin-top: 24px;
       font-size: 11px;
       color: #888;
       text-align: center;
+    }
+
+    /* 鎖定彈窗：工作人員核對付款 */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(17, 17, 17, 0.72);
+      backdrop-filter: blur(3px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 999;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal {
+      width: 100%;
+      max-width: 380px;
+      background: #ffffff;
+      border: 2px solid #111;
+      border-radius: 16px;
+      padding: 22px 20px;
+      box-shadow: 6px 6px 0 #111;
+    }
+
+    .modal-title {
+      font-size: 17px;
+      font-weight: 800;
+      text-align: center;
+      margin-bottom: 10px;
+    }
+
+    .modal-desc {
+      font-size: 13px;
+      line-height: 1.5;
+      color: #222;
+      text-align: center;
+      margin-bottom: 12px;
+    }
+
+    .modal-summary {
+      background: #f5f4f0;
+      border: 1.5px solid #111;
+      border-radius: 10px;
+      padding: 12px;
+      margin-bottom: 12px;
+      font-size: 13px;
+      line-height: 1.7;
+    }
+
+    .modal-summary strong {
+      font-weight: 800;
+    }
+
+    .modal-warning {
+      font-size: 12px;
+      font-weight: 700;
+      color: #b42318;
+      background: #fef3f2;
+      border: 1px solid #fecdca;
+      border-radius: 8px;
+      padding: 8px 10px;
+      text-align: center;
+      margin-bottom: 14px;
+      line-height: 1.45;
     }
   </style>
 </head>
@@ -197,36 +313,99 @@
   <header>
     <div class="tag">VERIFIED ACCESS ONLY</div>
     <h1>《 멈춰진 온기, 그 시간 》</h1>
-    <div class="sub">THE LINGERING HOUR｜序號領取中心</div>
+    <div class="sub">THE LINGERING HOUR｜登記與領碼中心</div>
   </header>
 
   <main class="card">
-    <div class="notice">
-      本頁面限已完成付款對帳之本人領取。<br />
-      序號將與您的 <strong>E-mail 綁定</strong>，抽獎時須輸入同一組 E-mail 才能啟動扭蛋機，嚴禁轉贈或外流。
+    <div class="tabs">
+      <button type="button" class="tab-btn active" data-tab="register">登記現場付款</button>
+      <button type="button" class="tab-btn" data-tab="claim">領取抽獎序號</button>
     </div>
 
-    <div class="field">
-      <label for="emailInput">E-mail（必填）</label>
-      <input type="email" id="emailInput" placeholder="example@gmail.com" autocomplete="email" required />
-    </div>
+    <!-- 分頁 1：登記現場付款 -->
+    <section class="tab-panel active" id="panel-register">
+      <div class="notice">
+        請填寫以下資料，送出後將出現確認畫面；<strong>請向現場工作人員出示並由工作人員核對完成</strong>，即可前往領取抽獎序號。
+      </div>
 
-    <div class="field">
-      <label for="verifyInput">驗證碼（匯款後五碼 / 登記末三碼）</label>
-      <input type="text" id="verifyInput" placeholder="請輸入您的驗證碼" autocomplete="off" />
-    </div>
+      <div class="field">
+        <label for="regEmail">E-mail（必填）</label>
+        <input type="email" id="regEmail" placeholder="example@gmail.com" autocomplete="email" required />
+        <span class="helper">※ 需與後續「領取序號」及「扭蛋頁」使用的 E-mail 完全一致。</span>
+      </div>
 
-    <button type="button" class="btn" id="claimBtn">驗證身分並領取序號</button>
-    <div class="status" id="statusMsg"></div>
+      <div class="field">
+        <label for="regQty">購買抽數（一次最多 5 抽）</label>
+        <select id="regQty">
+          <option value="1">1 抽</option>
+          <option value="2">2 抽</option>
+          <option value="3">3 抽</option>
+          <option value="4">4 抽</option>
+          <option value="5">5 抽</option>
+        </select>
+      </div>
 
-    <div class="result" id="resultBox">
-      <div class="result-title" id="resultTitle"></div>
-      <div class="code-list" id="codeList"></div>
-      <a href="#" class="btn btn-outline" id="goGachaLink" target="_blank" rel="noopener">前往線上扭蛋機抽獎 ➔</a>
-    </div>
+      <div class="field">
+        <label for="regPhone">手機末三碼（必填）</label>
+        <input type="text" id="regPhone" placeholder="請輸入 3 碼數字" maxlength="3" inputmode="numeric" autocomplete="off" />
+        <span class="helper">※ 後續「領取序號」核對身分時會需要用到。</span>
+      </div>
+
+      <button type="button" class="btn" id="regBtn">送出付款登記</button>
+      <div class="status" id="regStatus"></div>
+    </section>
+
+    <!-- 分頁 2：領取抽獎序號 -->
+    <section class="tab-panel" id="panel-claim">
+      <div class="notice">
+        本頁限已完成付款確認之本人領取。<br />
+        序號將與您的 <strong>E-mail 綁定</strong>，抽獎時須輸入同一組 E-mail 才能啟動扭蛋機，嚴禁轉贈或外流。
+      </div>
+
+      <div class="field">
+        <label for="claimEmail">E-mail（必填）</label>
+        <input type="email" id="claimEmail" placeholder="example@gmail.com" autocomplete="email" required />
+      </div>
+
+      <div class="field">
+        <label for="claimVerify">手機末三碼（必填）</label>
+        <input type="text" id="claimVerify" placeholder="請輸入 3 碼數字" maxlength="3" inputmode="numeric" autocomplete="off" />
+      </div>
+
+      <button type="button" class="btn" id="claimBtn">驗證身分並領取序號</button>
+      <div class="status" id="claimStatus"></div>
+
+      <div class="result" id="resultBox">
+        <div class="result-title" id="resultTitle"></div>
+        <div class="code-list" id="codeList"></div>
+        <a href="#" class="btn btn-outline" id="goGachaLink" target="_blank" rel="noopener">前往線上扭蛋機抽獎 ➔</a>
+      </div>
+    </section>
   </main>
 
   <footer>© 2026–2027 bebeGaon. All rights reserved.</footer>
+
+  <!-- 工作人員付款確認鎖定彈窗（無法點背景關閉） -->
+  <div class="modal-backdrop" id="staffModal" role="dialog" aria-modal="true">
+    <div class="modal">
+      <div class="modal-title">請向現場工作人員出示</div>
+      <div class="modal-desc">請將此畫面交給工作人員確認款項無誤，並由工作人員輸入密碼點擊下方按鈕。</div>
+
+      <div class="modal-summary" id="modalSummary"></div>
+
+      <div class="modal-warning">
+        ※ 請勿自行點選，否則該筆登記視為無效，無法領取序號。
+      </div>
+
+      <div class="field" style="margin-bottom: 10px;">
+        <label for="staffPin">工作人員確認密碼</label>
+        <input type="password" id="staffPin" placeholder="請工作人員輸入密碼" autocomplete="off" />
+      </div>
+
+      <button type="button" class="btn" id="staffConfirmBtn">工作人員確認：已完成付款</button>
+      <div class="status" id="staffStatus"></div>
+    </div>
+  </div>
 
   <script>
     // ==========================================================
@@ -236,18 +415,167 @@
     const GACHA_URL = "https://bebeishere0114-jpg.github.io/the-lingering-hour/";
     // ==========================================================
 
-    const claimBtn = document.getElementById("claimBtn");
-    const emailInput = document.getElementById("emailInput");
-    const verifyInput = document.getElementById("verifyInput");
-    const statusMsg = document.getElementById("statusMsg");
-    const resultBox = document.getElementById("resultBox");
-    const resultTitle = document.getElementById("resultTitle");
-    const codeList = document.getElementById("codeList");
-    const goGachaLink = document.getElementById("goGachaLink");
+    // 分頁切換
+    const tabBtns = document.querySelectorAll(".tab-btn");
+    const panels = {
+      register: document.getElementById("panel-register"),
+      claim: document.getElementById("panel-claim")
+    };
 
+    function switchTab(target) {
+      tabBtns.forEach((b) => b.classList.toggle("active", b.getAttribute("data-tab") === target));
+      Object.keys(panels).forEach((k) => panels[k].classList.toggle("active", k === target));
+    }
+
+    tabBtns.forEach((btn) => {
+      btn.addEventListener("click", () => switchTab(btn.getAttribute("data-tab")));
+    });
+
+    const goGachaLink = document.getElementById("goGachaLink");
     if (GACHA_URL && GACHA_URL.startsWith("http")) {
       goGachaLink.href = GACHA_URL;
     }
+
+    // 暫存剛剛送出的登記資料，供彈窗確認使用
+    let pendingReg = null;
+
+    // -----------------------------------------
+    // 功能 1：現場付款自助登記
+    // -----------------------------------------
+    const regBtn = document.getElementById("regBtn");
+    const regStatus = document.getElementById("regStatus");
+    const staffModal = document.getElementById("staffModal");
+    const modalSummary = document.getElementById("modalSummary");
+    const staffPinInput = document.getElementById("staffPin");
+    const staffConfirmBtn = document.getElementById("staffConfirmBtn");
+    const staffStatus = document.getElementById("staffStatus");
+
+    regBtn.addEventListener("click", async () => {
+      const email = document.getElementById("regEmail").value.trim().toLowerCase();
+      const qty = parseInt(document.getElementById("regQty").value, 10) || 1;
+      const verify = document.getElementById("regPhone").value.trim();
+
+      if (!API_URL.startsWith("https://")) {
+        regStatus.style.color = "#b42318";
+        regStatus.textContent = "系統尚未設定 API_URL，請聯絡主辦方。";
+        return;
+      }
+      if (!email) {
+        regStatus.style.color = "#b42318";
+        regStatus.textContent = "請填寫 E-mail！";
+        return;
+      }
+      if (!/^\d{3}$/.test(verify)) {
+        regStatus.style.color = "#b42318";
+        regStatus.textContent = "手機末三碼請輸入 3 碼數字！";
+        return;
+      }
+
+      regBtn.disabled = true;
+      regBtn.textContent = "送出登記中...";
+      regStatus.textContent = "";
+
+      try {
+        const res = await fetch(API_URL, {
+          method: "POST",
+          headers: { "Content-Type": "text/plain;charset=utf-8" },
+          body: JSON.stringify({ action: "register", email, verify, qty })
+        });
+
+        const data = await res.json();
+        if (!data.success) {
+          throw new Error(data.message || "登記失敗，請稍後再試。");
+        }
+
+        // 紀錄待確認資料並開啟鎖定彈窗
+        pendingReg = {
+          row: data.row,
+          email: data.email || email,
+          verify: data.verify || verify,
+          qty: data.qty || qty
+        };
+
+        modalSummary.innerHTML =
+          `<div><strong>E-mail：</strong>${pendingReg.email}</div>` +
+          `<div><strong>購買抽數：</strong>${pendingReg.qty} 抽</div>` +
+          `<div><strong>手機末三碼：</strong>${pendingReg.verify}</div>`;
+
+        staffPinInput.value = "";
+        staffStatus.textContent = "";
+        staffModal.classList.add("open");
+      } catch (err) {
+        regStatus.style.color = "#b42318";
+        regStatus.textContent = err.message || "連線錯誤，請稍後再試。";
+      } finally {
+        regBtn.disabled = false;
+        regBtn.textContent = "送出付款登記";
+      }
+    });
+
+    // 工作人員確認付款按鈕（驗證密碼並放行）
+    staffConfirmBtn.addEventListener("click", async () => {
+      if (!pendingReg) return;
+
+      const pin = staffPinInput.value.trim();
+      if (!pin) {
+        staffStatus.style.color = "#b42318";
+        staffStatus.textContent = "請輸入工作人員確認密碼！";
+        return;
+      }
+
+      staffConfirmBtn.disabled = true;
+      staffConfirmBtn.textContent = "確認處理中...";
+      staffStatus.textContent = "";
+
+      try {
+        const res = await fetch(API_URL, {
+          method: "POST",
+          headers: { "Content-Type": "text/plain;charset=utf-8" },
+          body: JSON.stringify({
+            action: "confirm",
+            row: pendingReg.row,
+            email: pendingReg.email,
+            verify: pendingReg.verify,
+            pin
+          })
+        });
+
+        const data = await res.json();
+        if (!data.success) {
+          throw new Error(data.message || "確認失敗，請檢查密碼。");
+        }
+
+        // 預填資料到「領取抽獎序號」分頁，關閉彈窗並自動切換分頁
+        document.getElementById("claimEmail").value = pendingReg.email;
+        document.getElementById("claimVerify").value = pendingReg.verify;
+
+        document.getElementById("regEmail").value = "";
+        document.getElementById("regPhone").value = "";
+        document.getElementById("regQty").value = "1";
+
+        pendingReg = null;
+        staffModal.classList.remove("open");
+        switchTab("claim");
+
+        claimStatus.style.color = "#067647";
+        claimStatus.textContent = "工作人員已確認付款！請直接點擊下方按鈕領取序號。";
+      } catch (err) {
+        staffStatus.style.color = "#b42318";
+        staffStatus.textContent = err.message || "連線錯誤，請稍後再試。";
+      } finally {
+        staffConfirmBtn.disabled = false;
+        staffConfirmBtn.textContent = "工作人員確認：已完成付款";
+      }
+    });
+
+    // -----------------------------------------
+    // 功能 2：領取抽獎序號
+    // -----------------------------------------
+    const claimBtn = document.getElementById("claimBtn");
+    const claimStatus = document.getElementById("claimStatus");
+    const resultBox = document.getElementById("resultBox");
+    const resultTitle = document.getElementById("resultTitle");
+    const codeList = document.getElementById("codeList");
 
     function renderCodes(codes) {
       codeList.innerHTML = "";
@@ -279,21 +607,23 @@
     }
 
     claimBtn.addEventListener("click", async () => {
-      const email = emailInput.value.trim().toLowerCase();
-      const verify = verifyInput.value.trim();
+      const email = document.getElementById("claimEmail").value.trim().toLowerCase();
+      const verify = document.getElementById("claimVerify").value.trim();
 
       if (!API_URL.startsWith("https://")) {
-        statusMsg.textContent = "系統尚未設定 API_URL，請聯絡主辦方。";
+        claimStatus.style.color = "#b42318";
+        claimStatus.textContent = "系統尚未設定 API_URL，請聯絡主辦方。";
         return;
       }
       if (!email || !verify) {
-        statusMsg.textContent = "請完整輸入 E-mail 與驗證碼！";
+        claimStatus.style.color = "#b42318";
+        claimStatus.textContent = "請完整輸入 E-mail 與手機末三碼！";
         return;
       }
 
       claimBtn.disabled = true;
       claimBtn.textContent = "核對身分中...";
-      statusMsg.textContent = "";
+      claimStatus.textContent = "";
       resultBox.classList.remove("show");
 
       try {
@@ -313,11 +643,11 @@
           : `${data.email} 驗證成功！您的專屬序號：`;
         renderCodes(data.codes || []);
         resultBox.classList.add("show");
-        statusMsg.style.color = "#067647";
-        statusMsg.textContent = data.alreadyClaimed ? "已調出您的領取紀錄。" : "請妥善保存或直接點擊複製！";
+        claimStatus.style.color = "#067647";
+        claimStatus.textContent = data.alreadyClaimed ? "已調出您的領取紀錄。" : "請妥善保存或直接點擊複製！";
       } catch (err) {
-        statusMsg.style.color = "#b42318";
-        statusMsg.textContent = err.message || "連線錯誤，請稍後再試。";
+        claimStatus.style.color = "#b42318";
+        claimStatus.textContent = err.message || "連線錯誤，請稍後再試。";
       } finally {
         claimBtn.disabled = false;
         claimBtn.textContent = "驗證身分並領取序號";
